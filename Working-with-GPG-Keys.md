@@ -37,7 +37,7 @@ Locate the key you wish to use for signing. Note the last 8 characters of the "s
 Gradle requires the secret key to be available in memory for in-memory signing. Export the secret key to a file:
 
 ```bash
-gpg --no-default-keyring --export-secret-keys KEY_ID > secret.gpg
+gpg --export-secret-keys --armor KEY_ID > secret.asc
 ```
 
 Replace `KEY_ID` with the full key ID (the one shown in the key list in step 3).
@@ -63,14 +63,14 @@ To use in-memory signing with Gradle, set the following environment variables mu
   This is the passphrase used when generating the GPG key pair.
 
 - **GPG_SECRET_KEY:**  
-  This should contain the full contents of the `secret.gpg` file (exported in step 4) as a multi-line string with newlines preserved.
+  This should contain the full contents of the `secret.asc` file (exported in step 4) as a multi-line string with newlines preserved.
 
 For example, in a Unix-like shell you might set them temporarily with:
 
 ```bash
 export GPG_SIGNING_KEY_ID="0xYOURKEYID"
 export GPG_SIGNING_PASSWORD="your_passphrase_here"
-export GPG_SECRET_KEY="$(cat secret.gpg)"
+export GPG_SECRET_KEY="$(cat secret.asc)"
 ```
 
 For GitHub Actions, these values are added as repository secrets and then referenced in the workflow file.
