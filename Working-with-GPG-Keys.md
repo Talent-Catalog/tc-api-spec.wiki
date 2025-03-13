@@ -63,7 +63,7 @@ To use in-memory signing with Gradle, set the following environment variables mu
   This is the passphrase used when generating the GPG key pair.
 
 - **GPG_SECRET_KEY:**  
-  This should contain the full contents of the `secret.gpg` file exported in step 4. This is loaded as a multi-line string environment variable, ensuring that the newlines are preserved.
+  This should contain the full contents of the `secret.gpg` file (exported in step 4) as a multi-line string with newlines preserved.
 
 For example, in a Unix-like shell you might set them temporarily with:
 
